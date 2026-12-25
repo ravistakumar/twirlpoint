@@ -2,16 +2,20 @@
 
 **Turn almost any shape into a spinning top by printing it with the exact spot for the pencil.**
 
+**[Open twirlpoint](https://ravistakumar.github.io/twirlpoint/)** on your phone or computer. Nothing to install, no account.
+
 ![A paper cat on a pencil. Someone puts the pencil in the wrong spot and the cat falls over at once. Then the pencil moves to the balance point and the cat spins](docs/demo.gif)
 
 A cat spins. So does a guitar, Italy, or a slice of pizza with a bite out of it. Every flat shape has one spot where it balances, and people are bad at guessing it. Your AI draws the shape. twirlpoint works out the spot, checks that the top should stay up, and prints it for you to cut out.
 
 ## Make one
 
-1. Open [`twirlpoint.html`](twirlpoint.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open twirlpoint](https://ravistakumar.github.io/twirlpoint/).
 2. Say what should spin and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. Flick it with your finger or mouse, or guess where the pencil goes.
 4. Print it, glue it onto a cereal box, cut it out and push a short pencil, a cocktail stick or a piece of skewer through the cross. The sheet has the steps.
+
+The whole app is one file, so you can also keep it: open [`twirlpoint.html`](twirlpoint.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 twirlpoint itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
