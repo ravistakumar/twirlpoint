@@ -1,0 +1,27 @@
+{
+  "name": "Air guitar",
+  "line": "Finally one that really turns heads.",
+  "outline": [[0, 0], [7, 0, "corner"], [8, 14, "corner"], [4.5, 18, "corner"], [5, 56, "corner"], [13, 55], [20, 61], [19, 70], [15, 76], [18, 82], [25, 91], [24, 105], [13, 113], [0, 115]],
+  "mirror": true,
+  "size": 160,
+  "color": "#d6402b",
+  "stick": "skewer",
+  "art": [
+    { "shape": "blob", "points": [[-7.5, -1, "corner"], [7.5, -1, "corner"], [8.5, 14, "corner"], [4.5, 18, "corner"], [-4.5, 18, "corner"], [-8.5, 14, "corner"]], "color": "#2a2230" },
+    { "shape": "box", "at": [0, 47], "size": [10, 60], "color": "#8a5630" },
+    { "shape": "circle", "at": [0, 84], "r": 9.5, "color": "#f4c66b" },
+    { "shape": "circle", "at": [0, 84], "r": 7.5, "color": "#2a2230" },
+    { "shape": "box", "at": [0, 103], "size": [18, 4], "color": "#2a2230" },
+    { "shape": "line", "points": [[-4.5, 26], [4.5, 26]], "width": 0.8, "color": "#f4e4c1" },
+    { "shape": "line", "points": [[-4.5, 35], [4.5, 35]], "width": 0.8, "color": "#f4e4c1" },
+    { "shape": "line", "points": [[-4.5, 44], [4.5, 44]], "width": 0.8, "color": "#f4e4c1" },
+    { "shape": "line", "points": [[-4.5, 53], [4.5, 53]], "width": 0.8, "color": "#f4e4c1" },
+    { "shape": "line", "points": [[-2, 6], [-2, 102]], "width": 0.6, "color": "#fff6e0" },
+    { "shape": "line", "points": [[0, 6], [0, 102]], "width": 0.6, "color": "#fff6e0" },
+    { "shape": "line", "points": [[2, 6], [2, 102]], "width": 0.6, "color": "#fff6e0" },
+    { "shape": "circle", "at": [-5.5, 4], "r": 1.2, "color": "#f4c66b" },
+    { "shape": "circle", "at": [-5.5, 10], "r": 1.2, "color": "#f4c66b" },
+    { "shape": "circle", "at": [5.5, 4], "r": 1.2, "color": "#f4c66b" },
+    { "shape": "circle", "at": [5.5, 10], "r": 1.2, "color": "#f4c66b" }
+  ]
+}

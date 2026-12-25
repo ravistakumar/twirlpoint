@@ -1,0 +1,15 @@
+{
+  "name": "twirlpoint",
+  "version": "0.1.0",
+  "description": "Turn almost any shape into a spinning top by printing it with the exact spot for the pencil.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "twirlpoint": "bin/twirlpoint.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "twirlpoint.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/physics.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+  }
+}

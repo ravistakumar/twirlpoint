@@ -1,0 +1,21 @@
+{
+  "name": "Somebody already had a bite",
+  "line": "It wasn't me. I was spinning.",
+  "outline": [[4, 16], [28, 5], [62, 4], [94, 14], [97, 24], [90, 31], [84, 43, "corner"], [75, 41], [69, 47], [62, 47], [59, 55], [63, 62], [70, 66, "corner"], [60, 82], [52, 97], [45, 92], [30, 64], [27, 72], [21, 70], [20, 47], [10, 31], [3, 25]],
+  "size": 100,
+  "color": "#ffc94d",
+  "art": [
+    { "shape": "line", "points": [[2, 24], [28, 13], [62, 12], [98, 23]], "width": 15, "color": "#c97b34" },
+    { "shape": "line", "points": [[8, 18], [30, 8], [62, 7], [90, 16]], "width": 2.5, "color": "#e6a45c" },
+    { "shape": "circle", "at": [30, 34], "r": 9, "color": "#d6361f" },
+    { "shape": "circle", "at": [72, 31], "r": 8, "color": "#d6361f" },
+    { "shape": "circle", "at": [51, 80], "r": 8, "color": "#d6361f" },
+    { "shape": "circle", "at": [28, 32], "r": 1.6, "color": "#9f2213" },
+    { "shape": "circle", "at": [33, 37], "r": 1.6, "color": "#9f2213" },
+    { "shape": "circle", "at": [74, 33], "r": 1.6, "color": "#9f2213" },
+    { "shape": "circle", "at": [52, 83], "r": 1.6, "color": "#9f2213" },
+    { "shape": "oval", "at": [51, 32], "size": [10, 4.5], "turn": 35, "color": "#2f7d3b" },
+    { "shape": "oval", "at": [36, 54], "size": [10, 4.5], "turn": -30, "color": "#2f7d3b" },
+    { "shape": "oval", "at": [55, 66], "size": [9, 4], "turn": 70, "color": "#2f7d3b" }
+  ]
+}

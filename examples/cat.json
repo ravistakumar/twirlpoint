@@ -1,0 +1,32 @@
+{
+  "name": "Cat who saw a cucumber",
+  "line": "Gravity is only a suggestion.",
+  "outline": [[29, 24], [30, 4, "corner"], [42, 12], [54, 12], [66, 4, "corner"], [67, 24], [68, 36], [63, 47], [71, 62], [76, 82], [86, 82], [91, 72], [87, 58], [94, 50], [102, 60], [103, 80], [93, 97], [70, 100], [48, 100], [26, 100], [17, 90], [22, 68], [33, 47], [28, 36]],
+  "size": 100,
+  "color": "#f58a42",
+  "art": [
+    { "shape": "oval", "at": [48, 82], "size": [34, 40], "color": "#ffe3c2" },
+    { "shape": "blob", "points": [[33, 17], [33, 9, "corner"], [39, 14]], "color": "#ffb7a1" },
+    { "shape": "blob", "points": [[57, 14], [63, 9, "corner"], [63, 17]], "color": "#ffb7a1" },
+    { "shape": "circle", "at": [39, 28], "r": 6.5, "color": "#ffffff" },
+    { "shape": "circle", "at": [57, 28], "r": 6.5, "color": "#ffffff" },
+    { "shape": "circle", "at": [40.5, 28], "r": 2.6, "color": "#1c2b26" },
+    { "shape": "circle", "at": [55.5, 28], "r": 2.6, "color": "#1c2b26" },
+    { "shape": "blob", "points": [[45.5, 35, "corner"], [50.5, 35, "corner"], [48, 38, "corner"]], "color": "#c4412c" },
+    { "shape": "oval", "at": [48, 42.5], "size": [6, 6], "color": "#7a1f1a" },
+    { "shape": "line", "points": [[34, 37], [22, 35]], "width": 0.9, "color": "#1c2b26" },
+    { "shape": "line", "points": [[34, 39.5], [23, 41]], "width": 0.9, "color": "#1c2b26" },
+    { "shape": "line", "points": [[62, 37], [74, 35]], "width": 0.9, "color": "#1c2b26" },
+    { "shape": "line", "points": [[62, 39.5], [73, 41]], "width": 0.9, "color": "#1c2b26" },
+    { "shape": "line", "points": [[48, 13], [48, 20]], "width": 2.4, "color": "#c9581c" },
+    { "shape": "line", "points": [[43, 13], [43.5, 18]], "width": 2.4, "color": "#c9581c" },
+    { "shape": "line", "points": [[53, 13], [52.5, 18]], "width": 2.4, "color": "#c9581c" },
+    { "shape": "line", "points": [[20, 74], [28, 77]], "width": 3, "color": "#c9581c" },
+    { "shape": "line", "points": [[18, 83], [27, 85]], "width": 3, "color": "#c9581c" },
+    { "shape": "line", "points": [[75, 74], [68, 77]], "width": 3, "color": "#c9581c" },
+    { "shape": "line", "points": [[88, 66], [101, 62]], "width": 3, "color": "#c9581c" },
+    { "shape": "line", "points": [[91, 76], [104, 77]], "width": 3, "color": "#c9581c" },
+    { "shape": "line", "points": [[41, 100], [41, 93]], "width": 1.4, "color": "#c9581c" },
+    { "shape": "line", "points": [[55, 100], [55, 93]], "width": 1.4, "color": "#c9581c" }
+  ]
+}

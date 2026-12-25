@@ -1,0 +1,19 @@
+{
+  "name": "Banana with a side job",
+  "line": "Its balance point was right on the edge. One coin fixed that.",
+  "outline": [[7, 4, "corner"], [16, 1, "corner"], [23, 22], [35, 42], [54, 53], [76, 53], [92, 44, "corner"], [99, 52, "corner"], [84, 69], [59, 76], [34, 68], [16, 49], [8, 26]],
+  "size": 130,
+  "color": "#ffd83d",
+  "stick": "skewer",
+  "coin": "us penny",
+  "art": [
+    { "shape": "line", "points": [[12, 14], [20, 38], [38, 58], [62, 66], [91, 54]], "width": 2, "color": "#e0a81f" },
+    { "shape": "blob", "points": [[6, 0, "corner"], [20, 0, "corner"], [19, 10, "corner"], [8, 13, "corner"]], "color": "#6b4a1e" },
+    { "shape": "blob", "points": [[91, 40, "corner"], [103, 52, "corner"], [92, 63, "corner"], [87, 49, "corner"]], "color": "#6b4a1e" },
+    { "shape": "circle", "at": [66, 58.5], "r": 4.2, "color": "#ffffff" },
+    { "shape": "circle", "at": [77, 57], "r": 4.2, "color": "#ffffff" },
+    { "shape": "circle", "at": [67, 59.5], "r": 1.9, "color": "#1c2b26" },
+    { "shape": "circle", "at": [78, 58], "r": 1.9, "color": "#1c2b26" },
+    { "shape": "line", "points": [[68, 67.5], [74, 69], [80, 66]], "width": 1.6, "color": "#1c2b26" }
+  ]
+}

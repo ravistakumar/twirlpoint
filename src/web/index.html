@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>twirlpoint: almost any shape can be a spinning top</title>
+<meta name="description" content="Turn almost any shape into a spinning top by printing it with the exact spot for the pencil. Free.">
+<meta property="og:title" content="Where would you put the pencil?">
+<meta property="og:description" content="Almost any shape can be a spinning top, if the pencil goes in the right spot. Guess it, spin it, print it. Free, works with any chatbot.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7a3b5'/%3E%3Cellipse cx='16' cy='17' rx='13' ry='5.5' fill='%23d81e5b'/%3E%3Cpath d='M14 4h4v13h-4zM14 22h4l-2 7z' fill='%233b1029'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <canvas id="stage" role="img" tabindex="0" aria-label="A spinning top on a table"></canvas>
+  <div id="words"><h2 id="title" aria-live="polite"></h2><p id="line"></p></div>
+  <p id="meter"><b></b><span></span></p>
+  <div id="controls"><button id="go"></button><button id="other"></button><button id="printit" aria-label="Print this top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/></svg><span>Print it</span></button><button id="sound" aria-label="Turn the sound off"></button></div>
+  <nav id="shelf" aria-label="Example tops"></nav>
+</main>
+<aside id="panel">
+  <header>
+    <h1>twirlpoint</h1>
+    <p>Make your own: your AI draws a shape, this page finds the spot for the pencil. Or just print one of the examples. That needs no AI.</p>
+  </header>
+  <section>
+    <h2><i>1</i>What should spin?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this top">
+      <label><input type="radio" name="mode" value="new" checked><span>A new top</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2><i>2</i>Bring back the answer</h2>
+    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request</button>
+      <ul></ul>
+      <details><summary>What your AI will be told</summary><ul></ul></details>
+    </div>
+  </section>
+  <section>
+    <h2><i>3</i>Make it for real</h2>
+    <div class="stuff">
+      <label>I have a <select id="stick"></select></label>
+      <label>Card <select id="layers"></select></label>
+      <label id="coinbox" hidden>Coin <select id="coin"></select></label>
+    </div>
+    <p id="facts" class="hint" aria-live="polite"></p>
+    <details id="how"><summary>How do we know?</summary><p></p></details>
+    <button id="print" class="main">Print it</button>
+    <button id="share">Copy the link</button>
+  </section>
+</aside>
+<div id="paper"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+# twirlpoint
+
+**Turn almost any shape into a spinning top by printing it with the exact spot for the pencil.**
+
+![A paper cat on a pencil. Someone puts the pencil in the wrong spot and the cat falls over at once. Then the pencil moves to the balance point and the cat spins](docs/demo.gif)
+
+A cat spins. So does a guitar, Italy, or a slice of pizza with a bite out of it. Every flat shape has one spot where it balances, and people are bad at guessing it. Your AI draws the shape. twirlpoint works out the spot, checks that the top should stay up, and prints it for you to cut out.
+
+## Make one
+
+1. Open [`twirlpoint.html`](twirlpoint.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Say what should spin and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+3. Paste the answer back. Flick it with your finger or mouse, or guess where the pencil goes.
+4. Print it, glue it onto a cereal box, cut it out and push a short pencil, a cocktail stick or a piece of skewer through the cross. The sheet has the steps.
+
+twirlpoint itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![A paper cat seen from above, with a guess, the real balance point and a score](docs/page.png)
+
+## Three things to try
+
+- **Guess the spot.** Press **Guess the spot** and tap the shape. You get a score, and you can spin it with the pencil where you put it.
+- **The egg.** Its yolk is red and green. Spinning mixes the two into the color you expect. Your eye does the same with the printed one, if it turns fast enough.
+- **The banana.** Its balance point is so close to the edge that a stick would tear out. twirlpoint works out where to tape one coin so that the spot moves to where there is enough card.
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "twirlpoint": { "command": "node", "args": ["/path/to/twirlpoint/bin/twirlpoint.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a spinning top that looks like our dog". The AI gets a preview picture with the balance point marked, so it can look at its own drawing and improve it. The page lands in a `twirlpoint` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/twirlpoint/SKILL.md`](skills/twirlpoint/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/twirlpoint.mjs make examples/dino.json --picture
+```
+
+It writes the page and a preview picture, and exits with 0 when the top should spin and 1 when the recipe needs changes, and says which. `--json` prints the same as data.
+
+## What a recipe looks like
+
+The AI only draws the shape, in any numbers it likes. This is a complete top:
+
+```json
+{
+  "name": "A very round fish",
+  "line": "It has been going in circles since Tuesday.",
+  "outline": [[5, 50], [25, 24], [55, 20], [76, 40], [96, 22, "corner"], [92, 50], [96, 78, "corner"], [76, 60], [55, 80], [25, 76]],
+  "size": 100,
+  "color": "#ff8a5c",
+  "art": [
+    { "shape": "circle", "at": [24, 44], "r": 6, "color": "#ffffff" },
+    { "shape": "circle", "at": [23, 44], "r": 2.5, "color": "#1c2b26" },
+    { "shape": "rings", "r": 14, "colors": ["#ffd166", "#ff8a5c"] }
+  ]
+}
+```
+
+There are circles, ovals, boxes, free shapes, lines, letters, and rings and color wheels that sit around the balance point. The full format is in the [guide the AI reads](skills/twirlpoint/SKILL.md), and there are eight tops to start from in [`examples`](examples).
+
+## Good to know
+
+- **What does it check?** That the outline doesn't cross itself, that there is enough card around the stick, that no neck is so thin that it flops, and that the top stays up at a speed fingers can reach, even with the hole 1 mm off. It also picks the best height for the card on the stick. If something is wrong, the page writes a fix request for your AI.
+- **Where do the numbers come from?** The balance point and the weights are exact for flat, even card. The slowest speed comes from the equations of a top with unequal sides, standing on a tip that doesn't slide. The tests compare it with a separate simulation of the full motion. Coin sizes are the official ones.
+- **What is a guess?** How fast fingers can spin a top, the weight of the card and the stick, how much card a stick needs around it, and how soon the air slows the top down. We found no measurements for finger speed, so the page says "our guess". The page's timer is a simulation too.
+- **What is not checked?** Bent card, too much glue, a crooked stick, a slippery or rough table, a tip that wanders, and the small tilt from a coin on one side. Nobody has built the examples from paper yet, as far as we know. If you do, tell us how it went.
+- **How exact do I have to be?** Quite exact. In the simulation, all the examples still spin with the hole 2 mm off, and most fall almost at once at 4 mm. Cut on the line, and put the hole in the middle of the cross.
+- **Is it safe?** Sticks and pins are sharp and coins are small. An adult should cut the stick flat at the top and make the hole, and it is not for very young children on their own.
+
+## Licence
+
+[MIT](LICENSE). The tops you make are yours.

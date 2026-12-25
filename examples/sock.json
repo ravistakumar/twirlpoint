@@ -1,0 +1,18 @@
+{
+  "name": "The other sock",
+  "line": "It has been spinning in the washing machine for years.",
+  "outline": [[18, 3, "corner"], [54, 3, "corner"], [54, 22], [55, 46], [68, 58], [88, 66], [96, 78], [90, 92], [72, 96], [48, 90], [26, 78], [17, 60], [18, 30]],
+  "holes": [{ "outline": [[77, 73], [84, 75], [86, 82], [80, 86], [74, 81]] }],
+  "size": 115,
+  "color": "#f6efe2",
+  "art": [
+    { "shape": "line", "points": [[12, 9], [60, 9]], "width": 12, "color": "#e0452f" },
+    { "shape": "line", "points": [[12, 25], [60, 25]], "width": 5, "color": "#1f8a70" },
+    { "shape": "line", "points": [[12, 37], [60, 37]], "width": 5, "color": "#e0452f" },
+    { "shape": "line", "points": [[12, 49], [60, 49]], "width": 5, "color": "#1f8a70" },
+    { "shape": "circle", "at": [23, 76], "r": 13, "color": "#e0452f" },
+    { "shape": "circle", "at": [90, 80], "r": 21, "color": "#e0452f" },
+    { "shape": "line", "points": [[70, 69], [74, 75]], "width": 1.2, "color": "#f6efe2" },
+    { "shape": "line", "points": [[89, 86], [93, 90]], "width": 1.2, "color": "#f6efe2" }
+  ]
+}
