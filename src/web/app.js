@@ -9,7 +9,7 @@ import { stage, face, whirl } from "./stage.js";
 import { sheets } from "./sheet.js";
 import { wake, mute, isMuted, hum, clack, poke, score } from "./sound.js";
 import { fromDrawing } from "../core/draw.js";
-import { copyNow, send, shelfOf, trip } from "./trip.js";
+import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), view = stage(canvas), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -154,12 +154,12 @@ $("stick").onchange = () => change({ stick: $("stick").value }); $("layers").onc
 const which = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our dog Biscuit, fast asleep", change: "Give it a tiny hat and make it look guilty" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[which()]; })); $("wish").placeholder = hints.new;
 const request = () => which() === "change" && cur ? changePrompt($("wish").value, cur.recipe) : chatPrompt($("wish").value);
-const travel = trip({ shelf: mine, say: toast, request, answer: async (t) => { $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+const travel = chatTrip({ shelf: mine, say: toast, request, answer: async (t) => { $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? cur?.recipe ?? ""));
 let typing;
 async function readAnswer() {
   if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; first = false;
-  if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (failed === null) { travel.home(); if (problems.length) toast("Almost. Copy the fix request for your AI."); else keepIt(); } }
+  if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (failed === null) { travel.home(!problems.length); if (problems.length) toast("Almost. Copy the fix request for your AI."); else keepIt(); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
 $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });

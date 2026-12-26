@@ -14,7 +14,7 @@ A cat spins. So does a guitar, Italy, or a slice of pizza with a bite out of it.
 
 1. [Open twirlpoint](https://ravistakumar.github.io/twirlpoint/).
 2. Press **Draw yours** and draw any shape in one line. It gets a face and spins. No AI needed.
-3. Or say what should spin and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste it**. Flick it with your finger or mouse, or guess where the pencil goes.
+3. Or say what should spin and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Flick it with your finger or mouse, or guess where the pencil goes.
 4. Print it, glue it onto a cereal box, cut it out and push a short pencil, a cocktail stick or a piece of skewer through the cross. The sheet has the steps.
 
 Nobody has built the examples from paper yet, as far as we know. If you do, tell us how it went.
