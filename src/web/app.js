@@ -158,7 +158,7 @@ const travel = trip({ shelf: mine, say: toast, request, answer: async (t) => { $
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? cur?.recipe ?? ""));
 let typing;
 async function readAnswer() {
-  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } first = false;
+  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; first = false;
   if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (failed === null) { travel.home(); if (problems.length) toast("Almost. Copy the fix request for your AI."); else keepIt(); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
@@ -216,8 +216,15 @@ pad.addEventListener("pointercancel", () => { trace = null; sketch(); });
 pad.addEventListener("pointerup", async (e) => {
   if (trace?.id !== e.pointerId) return; const xs = trace.map((p) => p[0]), ys = trace.map((p) => p[1]), big = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)), r = big > 50 ? fromDrawing(trace, { color: ink }) : null; trace.id = null;
   if (!r) { trace = null; sketch(); $("drawhint").textContent = "A bit bigger, please. Keep your finger down all the way around."; return; }
-  first = false; drawing(false); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; await open(r); if (cur && failed === null) { keepIt(); if (playable() && !calm) hold = 1.5; scrollTo({ top: 0 }); }
+  if (!spins(r)) { trace = null; sketch(); $("drawhint").textContent = "Too thin to spin. Try it fatter, with room for a pencil in the middle."; return; }
+  made(r);
 });
+// Good, or good once one coin is taped on.
+const spins = (r) => { try { const j = judge(parseRecipe(r)); return j.works || (j.top && j.problems.length === 1 && j.problems[0].includes('add "coin"')); } catch { return false; } };
+$("anyshape").onclick = () => { for (let k = 0; k < 20; k++) { const n = 2 + Math.floor(Math.random() * 5), a = 0.15 + Math.random() * 0.25, b = Math.random() * 0.15, t = Math.random() * 6, r = fromDrawing(Array.from({ length: 90 }, (_, i) => { const w = (i / 90) * 2 * Math.PI, d = 1 + a * Math.sin(n * w + t) + b * Math.sin(3 * w); return [100 * d * Math.cos(w), 100 * d * Math.sin(w)]; }), { color: ink }); if (r && spins(r)) { made(r); return; } } };
+async function made(r) {
+  first = false; drawing(false); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; await open(r); if (cur && failed === null) { keepIt(); if (playable() && !calm) hold = 1.5; scrollTo({ top: 0 }); }
+}
 chips();
 const given = $("top-recipe"); // set when an AI agent saved this page with a top inside
 if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (given) first = false; if (!(given && (await open(given.textContent, { shared: true })))) await open(r, { key }); if (location.hash.startsWith("#top=")) brokenLink(); }

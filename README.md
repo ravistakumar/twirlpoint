@@ -1,6 +1,6 @@
 # twirlpoint
 
-**Ask any AI for a shape, and print it as a spinning top that balances.**
+**Draw a shape or ask any AI for one, and print it as a spinning top that balances.**
 
 **[Open twirlpoint](https://ravistakumar.github.io/twirlpoint/)** on your phone or computer. Nothing to install, no account.
 
@@ -13,15 +13,15 @@ A cat spins. So does a guitar, Italy, or a slice of pizza with a bite out of it.
 ## Make one
 
 1. [Open twirlpoint](https://ravistakumar.github.io/twirlpoint/).
-2. Say what should spin and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. Flick it with your finger or mouse, or guess where the pencil goes.
+2. Press **Draw yours** and draw any shape in one line. It gets a face and spins. No AI needed.
+3. Or say what should spin and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste it**. Flick it with your finger or mouse, or guess where the pencil goes.
 4. Print it, glue it onto a cereal box, cut it out and push a short pencil, a cocktail stick or a piece of skewer through the cross. The sheet has the steps.
 
 Nobody has built the examples from paper yet, as far as we know. If you do, tell us how it went.
 
 The whole app is one file, so you can also keep it: open [`twirlpoint.html`](twirlpoint.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
-twirlpoint itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+twirlpoint itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish and your last 12 tops are kept in your own browser, and one button forgets them.
 
 ![A paper cat on a pencil. Someone puts the pencil in the wrong spot and the cat falls over at once. Then the pencil moves to the balance point and the cat spins](docs/demo.gif)
 
