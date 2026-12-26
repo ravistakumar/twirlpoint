@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="home" content="https://ravistakumar.github.io/twirlpoint/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>twirlpoint: almost any shape can be a spinning top</title>
 <meta name="description" content="Turn almost any shape into a spinning top by printing it with the exact spot for the pencil. Free.">
@@ -465,7 +466,7 @@ function readJson(input) {
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
-  throw new RecipeError([/\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no spinning top in this text. Copy your AI's whole answer, with the part between { and }."]);
+  throw new RecipeError([/\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no spinning top in this text. If your AI asked you something, answer it there first. Then copy its whole answer, with the part between { and }."]);
 }
 const text = (v, max) => (typeof v === "string" || typeof v === "number" ? String(v).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").trim().slice(0, max) : "");
 
@@ -933,12 +934,14 @@ const m13 = await (async () => {
 const $ = (id) => document.getElementById(id);
 const bare = (t) => String(t).replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, "");
 const flat = (t) => String(t).replace(/\s+/g, " ").trim();
+let place = ""; // where a friend finds this page
 function shelfOf(app) {
+  const home = document.querySelector("meta[name=home]")?.content; place = home ? `Open ${home}` : `Open ${app}.html in a browser (ask me for the file if you don't have it)`;
   let told = null; const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
   const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
   return {
     list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
-    clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
+    clear() { told = null; for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
     get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
     // How the last request starts, how long it is and how the example in it ends, so that it is never mistaken for the answer, even after a refresh.
     set sent(t) { const b = bare(t); told = { start: flat(t).slice(0, 60), size: flat(t).length, end: b.slice(0, b.lastIndexOf("}") + 1).slice(-80) }; set(`${app}:sent`, told); },
@@ -999,7 +1002,8 @@ for (const b of [$("share")]) if (b && phone() && /^Copy (a|the) link$/.test(b.t
 // The phone's own share menu where there is one, and a copied link everywhere else.
 async function send({ title, url, text, copied, say }) {
   if (url && phone()) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
+  // Without a link, say what this is and where it goes. The page finds its recipe in the middle of any text.
+  say((await copyNow(url || `${title}\n${place}, then paste this whole message into step 2.\n\n${text}`)) ? copied : "Your browser didn't allow copying.");
 }
 
 return { shelfOf, copyNow, chatTrip, send };
@@ -1043,7 +1047,7 @@ const plain = (p) => p.startsWith("The balance point is") ? `${p.includes("no ca
   : p.startsWith("The outline crosses itself") ? "The outline crosses itself, so nobody could cut it out." : p.startsWith("There is a thin neck") ? "One part is so thin that it would flop or tear." : /^(It has to turn|It would wobble)/.test(p) ? "Fingers are probably too slow to keep this one up. Another stick or another size may help." : p;
 const chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 function trouble(title, list, { fixable = true } = {}) {
-  problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
+  $("print").textContent = list.length && failed && cur?.recipe.name ? `Print “${cur?.recipe.name}” instead` : "Print it"; problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   const easy = list.map(plain), fill = (ul, l) => ul.replaceChildren(...l.map((p) => Object.assign(document.createElement("li"), { textContent: p }))), [short, full] = $("trouble").querySelectorAll("ul");
   fill(short, easy); fill(full, list); $("trouble").querySelector("details").hidden = !fixable || easy.every((p, i) => p === list[i]);
 }
@@ -1218,7 +1222,7 @@ function chips() {
   $("shelf").replaceChildren(pen, ...own, ...examples); for (const b of $("shelf").children) b.setAttribute("aria-current", String(!!cur && b.dataset.key === cur.key));
 }
 function keepIt() { mine.keep(cur.recipe); cur.key = "mine0"; chips(); $("shelf").scrollLeft = 0; }
-$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (cur?.key?.startsWith("mine")) cur.key = null; chips(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (cur?.key?.startsWith("mine")) cur.key = null; chips(); $("answer").value = ""; failed = null; trouble("", []); if (!(cur?.key in EXAMPLES)) document.querySelector("#shelf [data-key]").click(); /* yours leaves the screen too */ toast("Forgotten. Nothing of yours is kept here now."); };
 
 // ---- Drawing one with a finger. ----
 const INKS = { orange: "#f58a42", green: "#4fb286", blue: "#5aa9e6", yellow: "#ffd23f", purple: "#a77bd8", red: "#e8574a" }, pad = $("pad"); let ink = INKS.orange, trace = null;

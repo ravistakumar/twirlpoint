@@ -23,7 +23,7 @@ const plain = (p) => p.startsWith("The balance point is") ? `${p.includes("no ca
   : p.startsWith("The outline crosses itself") ? "The outline crosses itself, so nobody could cut it out." : p.startsWith("There is a thin neck") ? "One part is so thin that it would flop or tear." : /^(It has to turn|It would wobble)/.test(p) ? "Fingers are probably too slow to keep this one up. Another stick or another size may help." : p;
 const chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 function trouble(title, list, { fixable = true } = {}) {
-  problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
+  $("print").textContent = list.length && failed && cur?.recipe.name ? `Print “${cur?.recipe.name}” instead` : "Print it"; problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   const easy = list.map(plain), fill = (ul, l) => ul.replaceChildren(...l.map((p) => Object.assign(document.createElement("li"), { textContent: p }))), [short, full] = $("trouble").querySelectorAll("ul");
   fill(short, easy); fill(full, list); $("trouble").querySelector("details").hidden = !fixable || easy.every((p, i) => p === list[i]);
 }
@@ -198,7 +198,7 @@ function chips() {
   $("shelf").replaceChildren(pen, ...own, ...examples); for (const b of $("shelf").children) b.setAttribute("aria-current", String(!!cur && b.dataset.key === cur.key));
 }
 function keepIt() { mine.keep(cur.recipe); cur.key = "mine0"; chips(); $("shelf").scrollLeft = 0; }
-$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (cur?.key?.startsWith("mine")) cur.key = null; chips(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (cur?.key?.startsWith("mine")) cur.key = null; chips(); $("answer").value = ""; failed = null; trouble("", []); if (!(cur?.key in EXAMPLES)) document.querySelector("#shelf [data-key]").click(); /* yours leaves the screen too */ toast("Forgotten. Nothing of yours is kept here now."); };
 
 // ---- Drawing one with a finger. ----
 const INKS = { orange: "#f58a42", green: "#4fb286", blue: "#5aa9e6", yellow: "#ffd23f", purple: "#a77bd8", red: "#e8574a" }, pad = $("pad"); let ink = INKS.orange, trace = null;

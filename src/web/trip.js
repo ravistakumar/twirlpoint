@@ -3,12 +3,14 @@
 const $ = (id) => document.getElementById(id);
 const bare = (t) => String(t).replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, "");
 const flat = (t) => String(t).replace(/\s+/g, " ").trim();
+let place = ""; // where a friend finds this page
 export function shelfOf(app) {
+  const home = document.querySelector("meta[name=home]")?.content; place = home ? `Open ${home}` : `Open ${app}.html in a browser (ask me for the file if you don't have it)`;
   let told = null; const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
   const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
   return {
     list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
-    clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
+    clear() { told = null; for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
     get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
     // How the last request starts, how long it is and how the example in it ends, so that it is never mistaken for the answer, even after a refresh.
     set sent(t) { const b = bare(t); told = { start: flat(t).slice(0, 60), size: flat(t).length, end: b.slice(0, b.lastIndexOf("}") + 1).slice(-80) }; set(`${app}:sent`, told); },
@@ -69,5 +71,6 @@ for (const b of [$("share")]) if (b && phone() && /^Copy (a|the) link$/.test(b.t
 // The phone's own share menu where there is one, and a copied link everywhere else.
 export async function send({ title, url, text, copied, say }) {
   if (url && phone()) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
+  // Without a link, say what this is and where it goes. The page finds its recipe in the middle of any text.
+  say((await copyNow(url || `${title}\n${place}, then paste this whole message into step 2.\n\n${text}`)) ? copied : "Your browser didn't allow copying.");
 }
