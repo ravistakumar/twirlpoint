@@ -4,9 +4,9 @@
 
 **[Open twirlpoint](https://ravistakumar.github.io/twirlpoint/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into twirlpoint, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a paper dinosaur spins on a pencil. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A paper cat spins on a pencil. Someone draws a fish in one line; it gets a face and spins. Then they type a dinosaur who gets dizzy, tap their AI, copy its answer and paste it back, and a paper dinosaur spins too. At the end, the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>22 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dino.json).</sub>
+<sub>33 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/dino.json).</sub>
 
 A cat spins. So does a guitar, Italy, or a slice of pizza with a bite out of it. Every flat shape has one spot where it balances, and people are bad at guessing it. Your AI draws the shape. twirlpoint works out the spot, checks that the top should stay up, and prints it for you to cut out.
 
@@ -14,16 +14,15 @@ A cat spins. So does a guitar, Italy, or a slice of pizza with a bite out of it.
 
 1. [Open twirlpoint](https://ravistakumar.github.io/twirlpoint/).
 2. Press **Draw yours** and draw any shape in one line. It gets a face and spins. No AI needed.
-3. Or say what should spin and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Flick it with your finger or mouse, or guess where the pencil goes.
-4. Print it, glue it onto a cereal box, cut it out and push a short pencil, a cocktail stick or a piece of skewer through the cross. The sheet has the steps.
+3. Or say what should spin and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it.
+4. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Flick it with your finger or mouse, or guess where the pencil goes.
+5. Print it, glue it onto a cereal box, cut it out and push a short pencil, a cocktail stick or a piece of skewer through the cross. The sheet has the steps.
 
 Nobody has built the examples from paper yet, as far as we know. If you do, tell us how it went.
 
 The whole app is one file, so you can also keep it: open [`twirlpoint.html`](twirlpoint.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 twirlpoint itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish and your last 12 tops are kept in your own browser, and one button forgets them.
-
-![A paper cat on a pencil. Someone puts the pencil in the wrong spot and the cat falls over at once. Then the pencil moves to the balance point and the cat spins](docs/demo.gif)
 
 ## How it works
 
