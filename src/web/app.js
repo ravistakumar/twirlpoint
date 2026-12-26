@@ -21,7 +21,7 @@ const mine = shelfOf("twirlpoint");
 // The same problem in words for people. Your AI gets the exact one, with places and numbers.
 const plain = (p) => p.startsWith("The balance point is") ? `${p.includes("no card there") ? "The balance point is next to the card, so there is nothing to push the stick through." : "The balance point is so close to the edge that the stick would tear out."} ${p.includes('add "coin"') ? "Your AI can add a coin or change the shape. You can also pick a coin yourself in step 3." : "Your AI can change the shape."}`
   : p.startsWith("The outline crosses itself") ? "The outline crosses itself, so nobody could cut it out." : p.startsWith("There is a thin neck") ? "One part is so thin that it would flop or tear." : /^(It has to turn|It would wobble)/.test(p) ? "Fingers are probably too slow to keep this one up. Another stick or another size may help." : p;
-const chatter = () => typeof failed === "string" && !failed.includes("{"); // ordinary chat text, not a recipe
+const chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 function trouble(title, list, { fixable = true } = {}) {
   problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   const easy = list.map(plain), fill = (ul, l) => ul.replaceChildren(...l.map((p) => Object.assign(document.createElement("li"), { textContent: p }))), [short, full] = $("trouble").querySelectorAll("ul");
@@ -221,7 +221,7 @@ pad.addEventListener("pointerup", async (e) => {
 });
 // Good, or good once one coin is taped on.
 const spins = (r) => { try { const j = judge(parseRecipe(r)); return j.works || (j.top && j.problems.length === 1 && j.problems[0].includes('add "coin"')); } catch { return false; } };
-$("anyshape").onclick = () => { for (let k = 0; k < 20; k++) { const n = 2 + Math.floor(Math.random() * 5), a = 0.15 + Math.random() * 0.25, b = Math.random() * 0.15, t = Math.random() * 6, r = fromDrawing(Array.from({ length: 90 }, (_, i) => { const w = (i / 90) * 2 * Math.PI, d = 1 + a * Math.sin(n * w + t) + b * Math.sin(3 * w); return [100 * d * Math.cos(w), 100 * d * Math.sin(w)]; }), { color: ink }); if (r && spins(r)) { made(r); return; } } };
+$("anyshape").onclick = () => { for (let k = 0; k < 20; k++) { const n = 2 + Math.floor(Math.random() * 5), a = 0.15 + Math.random() * 0.25, b = Math.random() * 0.15, t = Math.random() * 6, r = fromDrawing(Array.from({ length: 90 }, (_, i) => { const w = (i / 90) * 2 * Math.PI, d = 1 + a * Math.sin(n * w + t) + b * Math.sin(3 * w); return [100 * d * Math.cos(w), 100 * d * Math.sin(w)]; }), { color: ink }); if (r && spins(r)) { made({ ...r, name: "A surprise", line: "Nobody ordered this shape." }); return; } } };
 async function made(r) {
   first = false; drawing(false); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; await open(r); if (cur && failed === null) { keepIt(); if (playable() && !calm) hold = 1.5; scrollTo({ top: 0 }); }
 }

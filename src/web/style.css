@@ -43,7 +43,7 @@ details { font-size: 14.5px; margin-top: 7px; color: #66394f; } summary { cursor
   html, body { height: 100%; } body { overflow: hidden; } main { position: fixed; inset: 0 300px 0 0; height: auto; min-height: 0; } #panel { position: fixed; width: 300px; padding: 16px 16px 24px; } #words { left: 16px; right: 16px; top: 10px; } #title { font-size: 22px; } #line { display: none; }
   #controls { left: 12px; right: auto; bottom: 60px; gap: 6px; } #go, #other { font-size: 15px; min-height: 44px; padding: 6px 12px; white-space: nowrap; flex: none; } #printit { min-height: 44px; padding: 6px 10px; } #printit span { position: absolute; opacity: 0; pointer-events: none; } #sound { width: 44px; height: 44px; min-height: 44px; padding: 10px; }
   #shelf { left: 0; right: 0; padding: 0 12px; bottom: 8px; } #shelf button { width: 44px; height: 44px; min-height: 44px; padding: 4px; } #meter { right: 14px; bottom: auto; top: 10px; font-size: 12px; } #meter b { font-size: 22px; } #welcome, #toast { left: calc(50% - 150px); } #welcome { right: auto; bottom: 60px; transform: translateX(-50%); } .away #toast { bottom: 130px; }
-  #draw { flex-flow: row wrap; justify-content: center; gap: 6px 14px; padding: 8px 12px; } #draw h2 { font-size: 20px; flex-basis: 100%; } #pad { flex: 1 1 100%; height: calc(100% - 100px); } #drawhint { display: none; }
+  #draw { flex-flow: row wrap; justify-content: center; gap: 6px 14px; padding: 8px 12px; } #draw h2 { display: none; } #pad { flex: 1 1 100%; height: calc(100% - 100px); } #drawhint { order: -1; flex-basis: 100%; min-height: 0; margin: 0; padding: 0; text-align: center; font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 @page { margin: 0; }
@@ -59,3 +59,5 @@ details { font-size: 14.5px; margin-top: 7px; color: #66394f; } summary { cursor
 }
 /* the trip to a chatbot: the copied line, and nothing on top of a new creation or an error */
 .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } .landed #toast { visibility: hidden; } body:has(#trouble:not([hidden])) #welcome { display: none; } @media print { #welcome { display: none !important; } }
+/* small phones: the words of the bar get a line of their own */
+@media (max-width: 374px) { #welcome { flex-wrap: wrap; } #welcome p { flex: 1 1 calc(100% - 70px); order: 1; } #welcome #later { order: 2; } #welcome [data-paste] { order: 3; flex: 1 1 100%; } }
