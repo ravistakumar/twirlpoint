@@ -22,7 +22,7 @@
 <aside id="panel">
   <header>
     <h1>twirlpoint</h1>
-    <p>Make your own: your AI draws a shape, this page finds the spot for the pencil. Or just print one of the examples. That needs no AI.</p>
+    <p>Draw a shape, or ask your AI for one. This page finds the spot for the pencil, then you print it.</p>
   </header>
   <section>
     <h2><i>1</i>What should spin?</h2>
@@ -31,12 +31,14 @@
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
     </div>
     <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <button id="copy" class="main">Copy it for my AI</button>
-    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="ask">Ask your AI. This copies your request and opens the chat, ready to paste.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
   </section>
   <section>
     <h2><i>2</i>Bring back the answer</h2>
-    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" class="main" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
       <h3></h3>
       <button id="fix">Copy a fix request</button>
@@ -54,10 +56,19 @@
     <p id="facts" class="hint" aria-live="polite"></p>
     <details id="how"><summary>How do we know?</summary><p></p></details>
     <button id="print" class="main">Print it</button>
-    <button id="share">Copy the link</button>
+    <button id="share">Share it</button>
+    <button id="forget" class="plain" hidden>Forget my tops on this device</button>
   </section>
 </aside>
 <div id="paper"></div>
+<div id="draw" role="dialog" aria-modal="true" aria-labelledby="drawhead" hidden>
+  <h2 id="drawhead">Draw any shape in one line</h2>
+  <canvas id="pad" aria-label="Draw here with a finger or a mouse"></canvas>
+  <div id="inks" role="radiogroup" aria-label="Color"></div>
+  <p id="drawhint" role="status">A cloud, a fish, your nose. Lift your finger and it spins.</p>
+  <button id="nodraw">Close</button>
+</div>
+<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste>Paste it</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">/*SCRIPT*/</script>
 </body>

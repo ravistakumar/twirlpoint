@@ -8,6 +8,8 @@ import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { stage, face, whirl } from "./stage.js";
 import { sheets } from "./sheet.js";
 import { wake, mute, isMuted, hum, clack, poke, score } from "./sound.js";
+import { fromDrawing } from "../core/draw.js";
+import { copyNow, send, shelfOf, trip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), view = stage(canvas), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,18 +17,13 @@ let cur = null, failed = null, problems = [], link = "", busy = 0;
 let mode = "spin", up = 0, hole = [0, 0], blurs = null, sim = null, poses = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]]], spin = 0, down = null, guess = null, wait = 0, hold = 0, first = true, quiet = 0, seen = false;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
-async function copy(value, done) {
-  try { await navigator.clipboard.writeText(value); } catch {
-    const t = document.createElement("textarea"); t.value = value; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove();
-    if (!ok) { toast("Your browser didn't allow copying."); return; }
-  }
-  toast(done);
-}
+const mine = shelfOf("twirlpoint");
 // The same problem in words for people. Your AI gets the exact one, with places and numbers.
 const plain = (p) => p.startsWith("The balance point is") ? `${p.includes("no card there") ? "The balance point is next to the card, so there is nothing to push the stick through." : "The balance point is so close to the edge that the stick would tear out."} ${p.includes('add "coin"') ? "Your AI can add a coin or change the shape. You can also pick a coin yourself in step 3." : "Your AI can change the shape."}`
   : p.startsWith("The outline crosses itself") ? "The outline crosses itself, so nobody could cut it out." : p.startsWith("There is a thin neck") ? "One part is so thin that it would flop or tear." : /^(It has to turn|It would wobble)/.test(p) ? "Fingers are probably too slow to keep this one up. Another stick or another size may help." : p;
+const chatter = () => typeof failed === "string" && !failed.includes("{"); // ordinary chat text, not a recipe
 function trouble(title, list, { fixable = true } = {}) {
-  problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
+  problems = list; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   const easy = list.map(plain), fill = (ul, l) => ul.replaceChildren(...l.map((p) => Object.assign(document.createElement("li"), { textContent: p }))), [short, full] = $("trouble").querySelectorAll("ul");
   fill(short, easy); fill(full, list); $("trouble").querySelector("details").hidden = !fixable || easy.every((p, i) => p === list[i]);
 }
@@ -128,7 +125,7 @@ async function open(input, { key = null, shared = false, keep = false } = {}) {
   let recipe, report, art, pics;
   try { recipe = parseRecipe(input); report = judge(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
-    trouble("This recipe needs a fix first", e instanceof RecipeError ? e.problems : ["twirlpoint couldn't draw this. Ask your AI for a simpler shape."], { fixable: !shared }); return false;
+    trouble(chatter() ? "That isn't a top yet" : "This recipe needs a fix first", e instanceof RecipeError ? e.problems : ["twirlpoint couldn't draw this. Ask your AI for a simpler shape."], { fixable: !shared }); return false;
   }
   const job = ++busy, centre = [report.shape.wide / 2, report.shape.high / 2];
   if (Number.isFinite(report.shape.scale) && report.shape.wide > 0) { art = decorate(recipe, report.shape, report.at ?? centre); const plain = await face(recipe, report.shape, art, { plain: true }); pics = { face: await face(recipe, report.shape, art), back: plain, dark: shadow(plain) }; }
@@ -156,12 +153,13 @@ $("stick").onchange = () => change({ stick: $("stick").value }); $("layers").onc
 
 const which = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our dog Biscuit, fast asleep", change: "Give it a tiny hat and make it look guilty" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[which()]; })); $("wish").placeholder = hints.new;
-$("copy").onclick = () => copy(which() === "change" && cur ? changePrompt($("wish").value, cur.recipe) : chatPrompt($("wish").value), "Copied. Now paste it into your AI.");
-$("fix").onclick = () => copy(fixPrompt(problems, failed ?? cur?.recipe ?? ""), "Copied. Paste it into the same chat.");
+const request = () => which() === "change" && cur ? changePrompt($("wish").value, cur.recipe) : chatPrompt($("wish").value);
+const travel = trip({ shelf: mine, say: toast, request, answer: async (t) => { $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+$("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? cur?.recipe ?? ""));
 let typing;
 async function readAnswer() {
-  if (!$("answer").value.trim()) { trouble("", []); return; } first = false;
-  if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); toast(problems.length ? "Almost. Copy the fix request for your AI." : "Found the spot. There it goes."); }
+  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } first = false;
+  if (await open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); if (failed === null) { travel.home(); if (problems.length) toast("Almost. Copy the fix request for your AI."); else keepIt(); } }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
 $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
@@ -180,8 +178,7 @@ async function unpack(s) {
 }
 // The link is made as soon as a top opens, because Safari only allows copying right at the click.
 function makeLink() { const r = cur.recipe; if (online) pack(r).then((z) => { if (r === cur.recipe) link = `${location.origin}${location.pathname}#top=${z}`; }, () => {}); }
-if (!online) $("share").textContent = "Copy it for a friend";
-$("share").onclick = () => { if (link) copy(link, "Link copied. Can they find the spot?"); else if (cur) copy(JSON.stringify(cur.recipe, null, 2), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (cur) send({ title: `${cur.recipe.name}, a paper spinning top`, url: link, text: JSON.stringify(cur.recipe, null, 2), say: toast, copied: link ? "Link copied. Can they find the spot?" : "Copied. Your friend can paste it into step 2." }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new top."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#top=")) return false; const m = location.hash.match(/^#top=([\w-]+)$/) ?? [];
@@ -189,11 +186,39 @@ async function fromLink() {
 }
 addEventListener("hashchange", fromLink);
 
-for (const [key, raw] of Object.entries(EXAMPLES)) {
-  const r = parseRecipe(raw), j = judge(r), s = j.shape, b = document.createElement("button"), m = Math.max(s.wide, s.high); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name;
-  b.innerHTML = `<svg viewBox="${(s.wide - m) / 2 - 2} ${(s.high - m) / 2 - 2} ${m + 4} ${m + 4}">${faceSvg(r, s, decorate(r, s, j.at), `x${key}`)}<path d="${cutPath(s)}" fill="none" stroke="#3b1029" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
-  b.onclick = () => { wake(); first = false; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(raw, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; $("shelf").append(b);
+// Draw your own comes first, then what you made, then the examples.
+function chip(key, raw) {
+  const r = parseRecipe(raw), j = judge(r), s = j.shape, b = document.createElement("button"), m = Math.max(s.wide, s.high), id = `x${key}`; b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name;
+  b.innerHTML = `<svg viewBox="${(s.wide - m) / 2 - 2} ${(s.high - m) / 2 - 2} ${m + 4} ${m + 4}">${faceSvg(r, s, decorate(r, s, j.at ?? [s.wide / 2, s.high / 2]), id)}<path d="${cutPath(s)}" fill="none" stroke="#3b1029" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+  b.onclick = () => { wake(); first = false; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(raw, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }; return b;
 }
+const examples = Object.entries(EXAMPLES).map(([key, raw]) => chip(key, raw)), pen = Object.assign(document.createElement("button"), { id: "pen", innerHTML: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.8L16.4 4 20 7.6 8.8 18.8z"/></svg><span>Draw yours</span>' });
+function chips() {
+  const own = mine.list().flatMap((r, i) => { try { return [chip(`mine${i}`, r)]; } catch { return []; } }); $("forget").hidden = !own.length && !mine.wish;
+  $("shelf").replaceChildren(pen, ...own, ...examples); for (const b of $("shelf").children) b.setAttribute("aria-current", String(!!cur && b.dataset.key === cur.key));
+}
+function keepIt() { mine.keep(cur.recipe); cur.key = "mine0"; chips(); $("shelf").scrollLeft = 0; }
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (cur?.key?.startsWith("mine")) cur.key = null; chips(); toast("Forgotten. Nothing of yours is kept here now."); };
+
+// ---- Drawing one with a finger. ----
+const INKS = { orange: "#f58a42", green: "#4fb286", blue: "#5aa9e6", yellow: "#ffd23f", purple: "#a77bd8", red: "#e8574a" }, pad = $("pad"); let ink = INKS.orange, trace = null;
+for (const [name, c] of Object.entries(INKS)) { const l = document.createElement("label"), i = Object.assign(document.createElement("input"), { type: "radio", name: "ink", checked: c === ink }); i.setAttribute("aria-label", name); i.onchange = () => { ink = c; sketch(); }; l.style.setProperty("--ink-now", c); l.append(i, document.createElement("i")); $("inks").append(l); }
+function sketch() {
+  const d = devicePixelRatio || 1, w = pad.clientWidth, h = pad.clientHeight, x = pad.getContext("2d"); if (pad.width !== Math.round(w * d) || pad.height !== Math.round(h * d)) { pad.width = Math.round(w * d); pad.height = Math.round(h * d); } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); if (!trace?.length) return;
+  x.beginPath(); for (const p of trace) x.lineTo(...p); x.fillStyle = `${ink}66`; x.fill(); x.lineWidth = 9; x.lineCap = x.lineJoin = "round"; x.strokeStyle = ink; x.stroke();
+}
+function drawing(on) { $("draw").hidden = !on; trace = null; for (const e of [document.querySelector("main"), $("panel")]) e.inert = on; $("drawhint").textContent = "A cloud, a fish, your nose. Lift your finger and it spins."; if (on) { sketch(); $("nodraw").focus({ preventScroll: true }); } else pen.focus({ preventScroll: true }); }
+pen.onclick = () => { wake(); drawing(true); }; $("nodraw").onclick = () => drawing(false); $("draw").addEventListener("keydown", (e) => { if (e.key === "Escape") drawing(false); }); addEventListener("resize", () => { if (!$("draw").hidden) sketch(); });
+const dot = (e) => { const b = pad.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+pad.addEventListener("pointerdown", (e) => { if (e.button || !e.isPrimary) return; pad.setPointerCapture(e.pointerId); trace = [dot(e)]; trace.id = e.pointerId; sketch(); });
+pad.addEventListener("pointermove", (e) => { if (trace?.id !== e.pointerId) return; for (const m of e.getCoalescedEvents?.() ?? [e]) { const p = dot(m), q = trace.at(-1); if (trace.length < 3000 && Math.hypot(p[0] - q[0], p[1] - q[1]) > 2) trace.push(p); } sketch(); });
+pad.addEventListener("pointercancel", () => { trace = null; sketch(); });
+pad.addEventListener("pointerup", async (e) => {
+  if (trace?.id !== e.pointerId) return; const xs = trace.map((p) => p[0]), ys = trace.map((p) => p[1]), big = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)), r = big > 50 ? fromDrawing(trace, { color: ink }) : null; trace.id = null;
+  if (!r) { trace = null; sketch(); $("drawhint").textContent = "A bit bigger, please. Keep your finger down all the way around."; return; }
+  first = false; drawing(false); history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; await open(r); if (cur && failed === null) { keepIt(); if (playable() && !calm) hold = 1.5; scrollTo({ top: 0 }); }
+});
+chips();
 const given = $("top-recipe"); // set when an AI agent saved this page with a top inside
 if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (given) first = false; if (!(given && (await open(given.textContent, { shared: true })))) await open(r, { key }); if (location.hash.startsWith("#top=")) brokenLink(); }
 requestAnimationFrame(tick);
