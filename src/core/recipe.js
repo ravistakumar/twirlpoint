@@ -18,8 +18,8 @@ function objects(text) {
     else if (c === "{") { if (depth || /^\{\s*["\u201c\u201d]/.test(text.slice(i, i + 80))) { if (!depth++) start = i; } }
     else if (c === "}" && depth && !--depth) all.push(text.slice(start, i + 1));
   }
-  const big = Math.max(0, ...all.map((t) => t.length)) * 0.3;
-  return { whole: all.filter((t) => t.length > big).reverse(), cut: depth > 0 && all.length > 0 && text.length - start > 40 };
+  const keys = (t) => { try { return Object.keys(JSON.parse(t)); } catch { return []; } }, most = all.reduce((a, t) => (t.length > a.length ? t : a), ""), like = keys(most);
+  return { whole: all.filter((t) => t.length > most.length * 0.3 || keys(t).filter((k) => like.includes(k)).length > 2).reverse(), cut: depth > 0 && all.length > 0 && text.length - start > 40 };
 }
 function readJson(input) {
   if (input && typeof input === "object") return input;
