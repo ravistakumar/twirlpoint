@@ -154,7 +154,7 @@ $("stick").onchange = () => change({ stick: $("stick").value }); $("layers").onc
 const which = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Our dog Biscuit, fast asleep", change: "Give it a tiny hat and make it look guilty" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[which()]; })); $("wish").placeholder = hints.new;
 const request = () => which() === "change" && cur ? changePrompt($("wish").value, cur.recipe) : chatPrompt($("wish").value);
-const travel = chatTrip({ shelf: mine, say: toast, request, answer: async (t) => { $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+const travel = chatTrip({ still: true, shelf: mine, say: toast, request, answer: async (t) => { $("answer").value = t; await readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? cur?.recipe ?? ""));
 let typing;
 async function readAnswer() {
@@ -198,7 +198,7 @@ function chips() {
   $("shelf").replaceChildren(pen, ...own, ...examples); for (const b of $("shelf").children) b.setAttribute("aria-current", String(!!cur && b.dataset.key === cur.key));
 }
 function keepIt() { mine.keep(cur.recipe); cur.key = "mine0"; chips(); $("shelf").scrollLeft = 0; }
-$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (cur?.key?.startsWith("mine")) cur.key = null; chips(); $("answer").value = ""; failed = null; trouble("", []); if (!(cur?.key in EXAMPLES)) document.querySelector("#shelf [data-key]").click(); /* yours leaves the screen too */ toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (cur?.key?.startsWith("mine")) cur.key = null; chips(); $("answer").value = ""; failed = null; trouble("", []); if (!(cur?.key in EXAMPLES)) document.querySelector("#shelf [data-key]").click(); /* yours leaves the screen too */ travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
 
 // ---- Drawing one with a finger. ----
 const INKS = { orange: "#f58a42", green: "#4fb286", blue: "#5aa9e6", yellow: "#ffd23f", purple: "#a77bd8", red: "#e8574a" }, pad = $("pad"); let ink = INKS.orange, trace = null;

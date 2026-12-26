@@ -1,4 +1,5 @@
 // Reads what a chatbot wrote and turns it into a clean recipe, or a list of things to fix.
+import { newest } from "./find.js";
 import { LETTERS } from "./font.js";
 import { svgPath } from "./geom.js";
 import { STICKS, COINS } from "./physics.js";
@@ -7,33 +8,16 @@ export const ART = ["circle", "oval", "box", "blob", "line", "text", "rings", "w
 export const LIMITS = { points: 160, holes: 6, art: 60, size: [40, 170] };
 const PALETTE = ["#e8432e", "#ffd166", "#1f8a70"];
 
-// Every whole { ... } in the text, newest first: a copied chat starts with the request, and the example in it is not the answer.
-// Small ones are left out, because an AI may quote a piece of its recipe afterwards. An object that never ends means the answer was cut off.
-function objects(text) {
-  const all = []; let start = -1, depth = 0, quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) { if (c === "\\") i++; else if (c === '"') quoted = false; continue; }
-    if (depth && c === '"') quoted = true;
-    else if (c === "{") { if (depth || /^\{\s*["\u201c\u201d]/.test(text.slice(i, i + 80))) { if (!depth++) start = i; } }
-    else if (c === "}" && depth && !--depth) all.push(text.slice(start, i + 1));
-  }
-  const keys = (t) => { try { return Object.keys(JSON.parse(t)); } catch { return []; } }, most = all.reduce((a, t) => (t.length > a.length ? t : a), ""), like = keys(most);
-  // An answer that was cut off hides the ones after it, so look for a later recipe that is whole.
-  if (depth && like.length) for (let at = text.lastIndexOf("{"), tries = 0; at > start && tries < 400; at = text.lastIndexOf("{", at - 1), tries++) {
-    for (let end = text.lastIndexOf("}"), k = 0; end > at && k < 6; end = text.lastIndexOf("}", end - 1), k++) { const t = text.slice(at, end + 1); if (keys(t).filter((k) => like.includes(k)).length > 2) return { whole: [t], cut: false }; }
-  }
-  return { whole: all.filter((t) => t.length > most.length * 0.3 || keys(t).filter((k) => like.includes(k)).length > 2).reverse(), cut: depth > 0 && all.length > 0 && text.length - start > 40 };
-}
+const FIELDS = ["name", "line", "outline", "size", "color", "stick", "coin", "art", "mirror", "holes"]; // the names on the outside of a recipe
 function readJson(input) {
   if (input && typeof input === "object") return input;
   const text = String(input ?? "");
   if (text.length > 200000) throw new RecipeError(["That is far too long to be a spinning top."]);
-  const { whole, cut } = objects(text), tries = [text, ...(cut ? [] : [...whole, ...[...text.matchAll(/```[a-z]*\s*([\s\S]*?)```/gi)].map((m) => m[1]).reverse(), text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)])];
+  const { recipe, cut } = newest(text, FIELDS), tries = cut ? [] : [text, recipe ?? ""];
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
-  throw new RecipeError([/\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no spinning top in this text. If your AI asked you something, answer it there first. Then copy its whole answer, with the part between { and }."]);
+  throw new RecipeError([cut || /\{\s*["\u201c\u201d]/.test(text) ? "The answer is cut off or has a typing mistake in it. Ask your AI to send the whole recipe again as one JSON code block." : "There is no spinning top in this text. If your AI asked you something, answer it there first. Then copy its whole answer, with the part between { and }."]);
 }
 const text = (v, max) => (typeof v === "string" || typeof v === "number" ? String(v).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ").trim().slice(0, max) : "");
 
